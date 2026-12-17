@@ -1,0 +1,3 @@
+[submodule "introducing-cpp-ja"]
+	path = introducing-cpp-ja
+	url = https://github.com/oreilly-japan/introducing-cpp-ja.git
