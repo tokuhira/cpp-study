@@ -40,10 +40,16 @@ done
 
 ```json
 {
+  "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
   "C_Cpp.default.compilerPath": "/usr/bin/g++-14",
   "C_Cpp.default.cppStandard": "c++23"
 }
 ```
+
+- `configurationProvider` を指定すると、補完も CMake と同じ設定（コンパイラ、規格、警告）で動く。指定しないと「Configure IntelliSense」の警告（`!`）が出る。
+- CMake Tools 拡張（次の項）を入れたら、`Ctrl+Shift+P` から次の 2 つを実行する。
+  1. 「CMake: Select a Kit」で「GCC 14.2.0」を選ぶ
+  2. 「CMake: Configure」
 
 ### 4. CMake
 
@@ -111,3 +117,4 @@ rm .vscode/settings.json                        # このフォルダの直下で
 
 - **`g++ --version` が 13 に戻っていた:** `apt upgrade` で `gcc` や `g++` パッケージが更新されると、リンクが上書きされることがある。「2. デフォルトを 14 に切り替え」のコマンドをもう一度実行する。
 - **13 と 14 を切り替えたあとの CMake:** 前のコンパイラの検出結果とビルド済みファイルが `build` に残る。`cmake --fresh -B build` で構成し直してからビルドする。
+- **ビルドは通るのに VS Code で赤線が出る:** C/C++ 拡張は g++ とは別の解析エンジンを使うので、新しい C++23 の機能では誤検出することがある。ビルド結果のほうを信じる。`setup/hello23.cpp` では、`views::enumerate` のループ内の `std::println` に赤線が出る（C/C++ 拡張 1.35.6 で確認）。
