@@ -10,3 +10,4 @@ add_compile_options(-Wall -Wextra)
 
 add_subdirectory(setup)
 add_subdirectory(exercises/ch01)
+add_subdirectory(exercises/ch02)
