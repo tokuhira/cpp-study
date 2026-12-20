@@ -42,6 +42,14 @@ void test_code()
     std::stringstream bad_input{"q"};
     const bool not_ok = get_number(bad_input, unused);
     assert(!not_ok);
+
+    double twice{};
+    std::stringstream retry_input{"q\n1"};
+    const bool ok_1st = get_number(retry_input, twice);
+    assert(!ok_1st);
+    const bool ok_2nd = get_number(retry_input, twice);
+    assert(ok_2nd);
+    assert(twice == 1);
 }
 
 int main()
