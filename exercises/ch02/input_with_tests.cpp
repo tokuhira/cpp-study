@@ -9,9 +9,8 @@
 #include <sstream>
 
 [[nodiscard]] bool get_number(
-        std::istream & input_stream,
-        double & number
-    )
+    std::istream &input_stream,
+    double &number)
 {
     input_stream >> number;
     if (input_stream)
@@ -23,8 +22,7 @@
         input_stream.clear();
         input_stream.ignore(
             std::numeric_limits<std::streamsize>::max(),
-            '\n'
-        );
+            '\n');
 
         return false;
     }
@@ -32,24 +30,30 @@
 
 void test_code()
 {
-    double value{};
-    std::stringstream some_input{"1"};
-    const bool ok = get_number(some_input, value);
-    assert(ok);
-    assert(value == 1);
+    {
+        double value{};
+        std::stringstream input{"1"};
+        const bool OK = get_number(input, value);
+        assert(OK);
+        assert(value == 1);
+    }
 
-    double unused{};
-    std::stringstream bad_input{"q"};
-    const bool not_ok = get_number(bad_input, unused);
-    assert(!not_ok);
+    {
+        double value{};
+        std::stringstream input{"q"};
+        const bool OK = get_number(input, value);
+        assert(!OK);
+    }
 
-    double twice{};
-    std::stringstream retry_input{"q\n1"};
-    const bool ok_1st = get_number(retry_input, twice);
-    assert(!ok_1st);
-    const bool ok_2nd = get_number(retry_input, twice);
-    assert(ok_2nd);
-    assert(twice == 1);
+    {
+        double value{};
+        std::stringstream input{"q\n1"};
+        const bool OK1 = get_number(input, value);
+        assert(!OK1);
+        const bool OK2 = get_number(input, value);
+        assert(OK2);
+        assert(value == 1);
+    }
 }
 
 int main()
